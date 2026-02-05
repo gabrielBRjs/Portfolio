@@ -1,0 +1,213 @@
+/* LAYOUT */
+.app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.content {
+  flex: 1;
+   margin-left: 220px;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 220px;
+  height: 100vh;
+
+  background: #0d0d14;
+  border-right: 1px solid #1f1f30;
+
+  padding: 40px 24px;
+  z-index: 100;
+}
+
+.brand {
+  color: #a78bfa;
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar nav a {
+  color: #cfcfe8;
+  text-decoration: none;
+  font-size: 0.95rem;
+  position: relative;
+  padding-left: 12px;
+  transition: color 0.3s;
+}
+
+.sidebar nav a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 0;
+  background: #a78bfa;
+  border-radius: 4px;
+  transform: translateY(-50%);
+  transition: height 0.3s;
+}
+
+.sidebar nav a.active {
+  color: #a78bfa;
+}
+
+.sidebar nav a.active::before {
+  height: 70%;
+}
+
+.sidebar nav a:hover {
+  color: #a78bfa;
+}
+
+/* SEÇÕES */
+section {
+  padding: 80px 60px;
+  animation: fade 0.6s ease;
+}
+
+h2 {
+  color: #a78bfa;
+  margin-bottom: 20px;
+}
+
+/* HOME */
+.home {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.home h1 {
+  font-size: 3rem;
+}
+
+.home span {
+  color: #a78bfa;
+}
+
+.home p {
+  max-width: 500px;
+  opacity: 0.85;
+}
+
+/* CODE BOX */
+.code-box {
+  background: #11111a;
+  border: 1px solid #1f1f30;
+  padding: 24px;
+  border-radius: 8px;
+  color: #a78bfa;
+  font-size: 0.9rem;
+}
+
+/* PROJECTS */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background: #11111a;
+  border: 1px solid #1f1f30;
+  border-radius: 10px;
+  padding: 22px;
+  transition: 0.25s;
+}
+
+.project-card:hover {
+  border-color: #a78bfa;
+}
+
+.project-card h3 {
+  color: #a78bfa;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  opacity: 0.85;
+}
+
+/* CONTACT */
+.contact-card {
+  max-width: 400px;
+  border: 1px solid #1f1f30;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid #1f1f30;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* ANIMAÇÃO */
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+   .sidebar {
+    width: 100%;
+    height: auto;
+    position: fixed;
+  }
+
+  .content {
+    margin-left: 0;
+    margin-top: 80px;
+  }
+
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #1f1f30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+  }
+
+  .home {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 60px 24px;
+  }
+}
